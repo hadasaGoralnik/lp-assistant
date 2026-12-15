@@ -1,0 +1,13 @@
+# Copy to config/cameras.yaml (git-ignored) and edit.
+# Each camera sets exactly one source:
+#   device: <n>        AxxonOne camera number -> rtsp://.../hosts/<AXXON_SERVER_NAME>/DeviceIpint.<n>/SourceEndpoint.video:0:<0|1>
+#   url_env: <VAR>     full URL taken from an environment variable in .env
+#   file: <path>       local video file (played in a loop, for testing)
+# stream: sub (low-res, cheap; good for detection and the viewer) or main (full resolution; for clips)
+# role: entrance | exit | checkout | shelf | high_value | overview | staff | outdoor | other
+defaults:
+  stream: sub
+cameras:
+  - {id: cam01, device: 1, name: "Entrance", role: entrance}
+  - {id: cam02, device: 2, name: "Checkout 1", role: checkout, stream: main}
+  - {id: test, file: data/sample.mp4, name: "Local test video", role: other, enabled: false}
